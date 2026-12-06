@@ -99,7 +99,7 @@
         botDiv.textContent = reply;
         messages.push({ role: 'assistant', content: reply });
       } catch (err) {
-        botDiv.textContent = '请求失败，请确认终端里的模型服务正在运行：\n' + err.message;
+        botDiv.textContent = '请求失败，请确认后台模型正在运行：\n' + err.message;
       }
     }
   </script>
