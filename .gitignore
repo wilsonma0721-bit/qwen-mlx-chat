@@ -1,0 +1,7 @@
+.venv/
+models/
+data/
+lora_config.yaml
+train.sh
+__pycache__/
+.DS_Store
