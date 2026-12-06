@@ -45,7 +45,7 @@
     const chatBox = document.getElementById('chat-box');
     const promptInput = document.getElementById('prompt');
     const sendBtn = document.getElementById('sendBtn');
-    let messages = []; const p = new URLSearchParams(location.search).get("api"); if (p) document.getElementById("apiUrl").value = p.replace(/\/$/, "") + "/v1/chat/completions";
+    let messages = []; const p = new URLSearchParams(location.search).get("api"); if (p) document.getElementById("apiUrl").value = p.replace(//$/, "") + "/v1/chat/completions"; const p = new URLSearchParams(location.search).get("api"); if (p) document.getElementById("apiUrl").value = p.replace(/\/$/, "") + "/v1/chat/completions";
 
     promptInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
@@ -118,5 +118,4 @@
   </script>
 </body>
 </html>
-open chat.html
 
