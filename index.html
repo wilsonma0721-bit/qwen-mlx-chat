@@ -67,6 +67,17 @@
       chatEl.innerHTML = '';
     }
 
+    async function getModelId(endpoint) {
+      try {
+        const modelsUrl = endpoint.replace(/\/chat\/completions$/, '/models');
+        const res = await fetch(modelsUrl);
+        const data = await res.json();
+        return data.data?.[0]?.id || './models/qwen2.5-7b-4bit';
+      } catch (_) {
+        return './models/qwen2.5-7b-4bit';
+      }
+    }
+
     async function sendMsg() {
       const text = promptEl.value.trim();
       if (!text) return;
@@ -76,10 +87,12 @@
       const botDiv = appendMsg('bot', '思考中...');
 
       try {
-        const res = await fetch(apiInput.value.trim(), {
+        const endpoint = apiInput.value.trim();
+        const modelId = await getModelId(endpoint);
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'default', messages, stream: false })
+          body: JSON.stringify({ model: modelId, messages, stream: false })
         });
         const raw = await res.text();
         let reply = '';
