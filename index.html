@@ -79,14 +79,27 @@
         const res = await fetch(apiInput.value.trim(), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'default', messages })
+          body: JSON.stringify({ model: 'default', messages, stream: false })
         });
-        const data = await res.json();
-        const reply = data.choices?.[0]?.message?.content || JSON.stringify(data);
+        const raw = await res.text();
+        let reply = '';
+        try {
+          const data = JSON.parse(raw);
+          reply = data.choices?.[0]?.message?.content || JSON.stringify(data);
+        } catch (_) {
+          const lines = raw.split('\n').map(l => l.replace(/^data:\s*/, '').trim()).filter(l => l && l !== '[DONE]');
+          for (const line of lines) {
+            try {
+              const obj = JSON.parse(line);
+              reply += obj.choices?.[0]?.delta?.content || obj.choices?.[0]?.message?.content || '';
+            } catch (e) {}
+          }
+          if (!reply) reply = raw;
+        }
         botDiv.textContent = reply;
         messages.push({ role: 'assistant', content: reply });
       } catch (err) {
-        botDiv.textContent = '请求失败，请确认后台模型正在运行：\n' + err.message;
+        botDiv.textContent = '请求失败，请确认终端里的模型服务正在运行：\n' + err.message;
       }
     }
   </script>
